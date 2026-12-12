@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="An original NaSh-inspired filesystem experiment: inspect version conflicts, read dependencies and the limits of selective undo."
+    />
+    <title>Undo Atlas — what happened after the edit?</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to undo review</a>
+    <main id="ui-content">
+      <header>
+        <a class="brand" href="#"
+          >Undo Atlas
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <path d="M7 8h10a7 7 0 1 1-6 11M7 3v10h10" /></svg
+        ></a>
+        <nav aria-label="Main">
+          <a href="#method">Study notes</a
+          ><a href="https://github.com/Harsh23Kashyap/undo-atlas"
+            >Code &amp; evidence</a
+          ><button id="theme" aria-pressed="false">Light view</button>
+        </nav>
+      </header>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">A native filesystem prototype inspired by NaSh</p>
+          <h1>An old version<br />can break a new file.</h1>
+          <p class="intro">
+            A later program may have used the edit you want to undo. Checking
+            file versions misses that relationship. Tracing reads catches it,
+            but can also get in the way.
+          </p>
+          <button
+            id="open-desk"
+            class="primary"
+            aria-expanded="false"
+            aria-controls="workspace"
+          >
+            Inspect an undo
+          </button>
+          <p class="quiet">
+            128 authored histories · four policies · 512 native executions
+          </p>
+        </div>
+        <figure>
+          <figcaption>On 112 tracked histories per policy</figcaption>
+          <div id="overview"></div>
+          <p>
+            Read tracing prevents 16 unsafe restores left by version checks. It
+            also refuses 16 safe restores.
+          </p>
+          <p class="quiet">
+            Refusal is not recovery. The separate untracked-writer probe defeats
+            every policy.
+          </p>
+        </figure>
+      </section>
+      <section class="boundary">
+        <strong>This is a tracked-operation prototype.</strong
+        ><span
+          >It does not intercept arbitrary programs or provide a complete shell
+          sandbox.</span
+        >
+      </section>
+      <section id="workspace" hidden tabindex="-1">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Replay native observations</p>
+            <h2>Follow the edit forward.</h2>
+          </div>
+          <button id="close-desk">Close review</button>
+        </div>
+        <div class="desk">
+          <aside>
+            <fieldset>
+              <legend>Later operation</legend>
+              <div id="families"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Payload length</legend>
+              <div id="sizes" class="segments"></div>
+            </fieldset>
+            <label for="seed">Content offset</label
+            ><select id="seed">
+              <option value="0">Offset 0</option>
+              <option value="1">Offset 1</option>
+              <option value="2">Offset 2</option>
+              <option value="3">Offset 3</option>
+            </select>
+            <p class="quiet">
+              Sizes and offsets are controlled variations, not independent
+              workload samples.
+            </p>
+          </aside>
+          <div class="review">
+            <p id="load-status" role="status">Loading saved native record…</p>
+            <button id="retry" hidden>Retry native record</button>
+            <div id="case-view" hidden>
+              <h3 id="case-title"></h3>
+              <p id="family-note"></p>
+              <fieldset>
+                <legend>Undo policy</legend>
+                <div id="policies" class="segments"></div>
+              </fieldset>
+              <div id="verdict" class="verdict"></div>
+              <div id="stages" class="stages"></div>
+              <div class="playback">
+                <button id="play">Play four states</button
+                ><button id="next">Next state</button
+                ><button id="reset">Reset</button
+                ><span id="stage-caption"></span>
+              </div>
+              <div class="file-grid" id="files"></div>
+              <div class="dependency" id="dependency"></div>
+              <p class="quiet">
+                These are saved native file states. Playback does not run a
+                shell or change files on your computer.
+              </p>
+              <details>
+                <summary>
+                  Inspect identities, versions and the native evidence
+                </summary>
+                <div class="table-wrap">
+                  <table>
+                    <caption>
+                      Current replay frame
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th>File</th>
+                        <th>Logical identity</th>
+                        <th>Generation</th>
+                        <th>Native inode</th>
+                        <th>Bytes</th>
+                      </tr>
+                    </thead>
+                    <tbody id="identity-table"></tbody>
+                  </table>
+                </div>
+                <p id="record-id"></p>
+              </details>
+              <div class="table-wrap">
+                <table>
+                  <caption>
+                    Four policies on this history
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Policy</th>
+                      <th>Decision</th>
+                      <th>Preservation result</th>
+                    </tr>
+                  </thead>
+                  <tbody id="case-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="cost">
+          <div>
+            <p class="eyebrow">Your preference</p>
+            <h2>What should a refusal cost?</h2>
+            <p>
+              Weigh an unsafe allowed restore against a refused safe request.
+              This preference does not turn a refusal into successful recovery.
+            </p>
+            <label
+              >Compare scope<select id="scope">
+                <option value="primary_tracked">112 tracked histories</option>
+                <option value="unsupported_writer_probe">
+                  16 untracked-writer probes
+                </option>
+                <option value="case">This history</option>
+              </select></label
+            >
+          </div>
+          <div>
+            <div class="weight-grid">
+              <label
+                >Unsafe restore<input
+                  type="number"
+                  id="unsafe-weight"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  value="10" /></label
+              ><label
+                >Safe refusal<input
+                  type="number"
+                  id="refusal-weight"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  value="1"
+              /></label>
+            </div>
+            <p id="cost-error" role="alert"></p>
+            <p class="cost-number" id="cost-value"></p>
+            <p id="cost-description"></p>
+          </div>
+        </section>
+        <section class="importer">
+          <div>
+            <p class="eyebrow">Review another record</p>
+            <h2>Check a pre-undo journal.</h2>
+            <p>
+              Paste a record exported by this prototype, or load the current
+              example. The checker uses pre-undo content, identities,
+              generations and traced dependencies. It never reads the history’s
+              expected safety label.
+            </p>
+            <p class="quiet">
+              This is a snapshot review, not a live filesystem check. Unrecorded
+              effects remain invisible.
+            </p>
+          </div>
+          <div>
+            <label for="journal-input">Journal record JSON</label
+            ><textarea
+              id="journal-input"
+              rows="5"
+              spellcheck="false"
+              maxlength="1000000"
+            ></textarea>
+            <div class="actions">
+              <button id="sample">Load this record</button
+              ><button id="inspect-record">Check record</button
+              ><button id="clear-import">Clear record</button>
+            </div>
+            <p id="import-status" role="status"></p>
+            <div id="import-result"></div>
+          </div>
+        </section>
+        <section class="notes">
+          <h2>Keep a review note</h2>
+          <label for="note">What would you restore or investigate?</label
+          ><textarea id="note" rows="3" maxlength="6000"></textarea>
+          <div class="actions">
+            <button id="save-note">Save note</button
+            ><button id="clear-note">Clear</button
+            ><button id="undo-note">Undo note change</button
+            ><button id="edit-note">Open note editor</button
+            ><button class="primary" id="export">Export review JSON</button>
+          </div>
+          <p id="note-status" role="status"></p>
+          <p class="quiet">
+            Notes stay in this browser. Export contains the exact selected
+            native record, pre-undo journal, policy review and your cost
+            assumptions.
+          </p>
+        </section>
+      </section>
+      <section id="method">
+        <h2>Where this starts</h2>
+        <details>
+          <summary>NaSh and the open problem</summary>
+          <p>
+            NaSh proposes inverse overlays: apply file changes directly while
+            retaining old versions for delayed or selective undo. Its discussion
+            identifies conflicts with later writers and with applications that
+            read changed files. This project implements an explicit-operation
+            journal to study that boundary. It does not claim to be the authors’
+            system.
+          </p>
+          <p>
+            <a href="https://arxiv.org/abs/2506.13028v1">NaSh, preprint v1</a>
+            by Bimal Raj Gyawali, Saikrishna Achalla, Konstantinos Kallas and
+            Sam Kumar.
+          </p>
+        </details>
+        <details>
+          <summary>What ran and what was checked</summary>
+          <p>
+            The plan, implementation, cohort and independent oracle were
+            committed before execution. Eight authored families, four payload
+            lengths and four offsets produce 128 histories. Four fresh temporary
+            filesystems per history produce 512 native executions. Reads,
+            writes, atomic replacement and hard links are actual OS operations.
+            The oracle independently checks file contents, hashes, aliases,
+            generations and decisions. Fresh-process replay matches all semantic
+            records; raw inode/device numbers are volatile.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/undo-atlas/blob/main/study/PROTOCOL.md"
+              >Protocol</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/undo-atlas/blob/main/FINDINGS.md"
+              >Full findings</a
+            >
+            · <a href="data/index.json">Saved data index</a>
+          </p>
+        </details>
+        <details>
+          <summary>The limitations matter</summary>
+          <p>
+            Dependency tracking over-approximates intent: reading and ignoring x
+            creates the same edge as using x to derive y. All policies miss the
+            untracked ABA writer probe. The experiment covers one target
+            overwrite and undo per history, regular files, and explicit tracked
+            operations. It does not implement arbitrary command interception,
+            concurrency or crash safety, durable journals, API rollback,
+            metadata/directory/symlink restoration, or general program analysis.
+          </p>
+          <p>
+            These are controlled authored cases, not a claim about real-world
+            failure rates, runtime speed or security guarantees. A blocked
+            request remains undone work. The application is a reviewer for saved
+            state, not a backup system.
+          </p>
+        </details>
+      </section>
+      <footer>
+        Study and application by Harsh Kashyap.
+        <a href="https://github.com/Harsh23Kashyap/undo-atlas"
+          >Source and saved evidence</a
+        >
+      </footer>
+    </main>
+    <dialog id="ui-editor-modal">
+      <form method="dialog">
+        <h2>Review note editor</h2>
+        <p>This changes your note, not the experiment.</p>
+        <label for="editor-note">Review note</label
+        ><textarea id="editor-note" maxlength="6000" rows="7"></textarea
+        ><button value="cancel">Cancel</button
+        ><button id="apply-note" value="apply">Apply note</button>
+      </form>
+    </dialog>
+    <div id="ui-toolbar">
+      <button id="text-size" aria-label="Increase text size">A+</button>
+    </div>
+    <noscript
+      >The explorer needs JavaScript. Full findings and native records are
+      available in the repository.</noscript
+    >
+  </body>
+</html>

@@ -1,0 +1,52 @@
+name: Validate and publish Undo Atlas
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: undo-atlas-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate native fixtures, first results and public projection
+        run: |
+          python study/check_seals.py
+          python study/controls.py
+          python study/check_results.py
+          python study/replay_check.py
+          node --check website/app.mjs
+          node study/check_site.mjs
+          python study/check_seals.py
+          python - <<'PYCODE'
+          from pathlib import Path
+          import hashlib,json
+          files={str(p.relative_to('website')):hashlib.sha256(p.read_bytes()).hexdigest() for p in Path('website').rglob('*') if p.is_file()}
+          assert files==json.loads(Path('WEBSITE_RELEASE.json').read_text())
+          PYCODE
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: website
+      - name: Wait for artifact metadata
+        run: sleep 10
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
