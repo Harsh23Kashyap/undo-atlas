@@ -1,0 +1,10 @@
+{
+  "native_histories": 512,
+  "fresh_native_semantics_equal": true,
+  "excluded_volatile_fields": [
+    "device",
+    "inode"
+  ],
+  "semantic_sha256": "d45b49b474e97961b8e4c317e964e8ddf840a835d46738a76a7e24e07a7170af",
+  "all_first_raw_native_records_preserved": true
+}

@@ -1,0 +1,70 @@
+{
+  "primary_tracked": {
+    "blind": {
+      "histories": 112,
+      "unsafe_allowed": 80,
+      "safe_refused": 0,
+      "safe_restored": 32,
+      "unsafe_refused": 0,
+      "total_refused": 0
+    },
+    "content": {
+      "histories": 112,
+      "unsafe_allowed": 48,
+      "safe_refused": 0,
+      "safe_restored": 32,
+      "unsafe_refused": 32,
+      "total_refused": 32
+    },
+    "version": {
+      "histories": 112,
+      "unsafe_allowed": 16,
+      "safe_refused": 0,
+      "safe_restored": 32,
+      "unsafe_refused": 64,
+      "total_refused": 64
+    },
+    "dependency": {
+      "histories": 112,
+      "unsafe_allowed": 0,
+      "safe_refused": 16,
+      "safe_restored": 16,
+      "unsafe_refused": 80,
+      "total_refused": 96
+    }
+  },
+  "unsupported_writer_probe": {
+    "blind": {
+      "histories": 16,
+      "unsafe_allowed": 16,
+      "safe_refused": 0,
+      "safe_restored": 0,
+      "unsafe_refused": 0,
+      "total_refused": 0
+    },
+    "content": {
+      "histories": 16,
+      "unsafe_allowed": 16,
+      "safe_refused": 0,
+      "safe_restored": 0,
+      "unsafe_refused": 0,
+      "total_refused": 0
+    },
+    "version": {
+      "histories": 16,
+      "unsafe_allowed": 16,
+      "safe_refused": 0,
+      "safe_restored": 0,
+      "unsafe_refused": 0,
+      "total_refused": 0
+    },
+    "dependency": {
+      "histories": 16,
+      "unsafe_allowed": 16,
+      "safe_refused": 0,
+      "safe_restored": 0,
+      "unsafe_refused": 0,
+      "total_refused": 0
+    }
+  }
+}

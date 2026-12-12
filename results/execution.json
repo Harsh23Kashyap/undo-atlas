@@ -1,0 +1,8 @@
+{
+  "commit": "d169f05687f19dd3fe2a4b9576f6335f51447e35",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "native_histories": 512,
+  "fresh_model_calls": 0,
+  "filesystem_scope": "TemporaryDirectory regular files, atomic replacement and hard links"
+}
