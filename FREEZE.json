@@ -1,0 +1,15 @@
+{
+  "files": {
+    "native/journal.py": "69f38429757ce6f7335ee473b814b72630613b0aa6b99ea76cebd32ed40975cd",
+    "study/PAPER_NOTES.md": "e1508f3c12a5ab54cd9b9cf2a179f1c8e02241c698bc2928e296658b32338399",
+    "study/controls.py": "95519491edab1c74cec64fe26aaade201d157d18a9b31bab7c9ba039c9211aff",
+    "study/runner.py": "e5e5eb3930718f9ce913886cce020d295c140b9ec39dd0181df78f4dcadf84ea",
+    "study/cohort.json": "6e41bc4b0331a83ef8150106f14c4c760b88cb2b5a2e7b157ef6accaf8f1c2c7",
+    "study/intake.json": "68b6b12f59dc5964a6baf66daa47601500b3c94de81f0c99bfe51bd8d51b767b",
+    "study/check_results.py": "620653a79b8a56dcd536af2c58a800fbd934484a5b18a16f156f9fa0146d3f8f",
+    "study/build_cohort.py": "ff300fafe5e958a471d196c60ffefc906fc3e2ad05266cb281bb37f92d8a1b53",
+    "study/analyze.py": "30ba658d5d83ed0ced4e7c6eefdfe0b8467625cb4aa5771c41bc1d4a756d5078",
+    "study/PROTOCOL.md": "bd8992d75733558a1a58acf649adc21670e773c47729a2254dd5f9b57074f67f"
+  },
+  "state": "prospective_before_cohort_execution"
+}

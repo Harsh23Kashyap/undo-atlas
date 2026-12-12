@@ -1,0 +1,9 @@
+# NaSh — paper and artifact intake
+
+NaSh: Guardrails for an LLM-Powered Natural Language Shell, Bimal Raj Gyawali, Saikrishna Achalla, Konstantinos Kallas and Sam Kumar. arXiv2506.13028v1,16June2025,7pages. All456 extracted lines were read through references. Rendered page5 was inspected for §4.2–4.4.
+
+This is a design/position paper, not a released benchmark evaluated here. It proposes generating analyzable code, inverse overlays, effect summaries and composition-code test generation. Inverse overlays apply changes directly while retaining old versions so undo can be delayed or selective. The paper explicitly notes that restoring old bytes can conflict with later operations. Section4.2 proposes unique file identities and versions for write conflicts and identifies read tracing/application hints as an open path for dependency conflicts. External calls, namespace opt-outs and API undo contexts are separate open problems.
+
+The personal homepage links the NaSh preprint but no implementation. A scoped repository search for 'NaSh guardrails' returned no results, and the author's public repository index exposed no repository name/description matching nash/shell/overlay in the inspected page. This is a bounded artifact search, not proof that no implementation exists. We will not call our prototype the authors' implementation or reproduce unreported author results.
+
+Proposed original extension: explicit tracked-operation inverse undo journal on a real temporary filesystem, comparing blind restore, content comparison, file identity/version checks, and conservative read-dependency checks. Test independent writes, overwrite/ABA, dependency-derived outputs, benign reads, replacement identity, hard-link writes and untracked writer behavior. A refusal is not a successful undo; read tracing can over-approximate semantic dependency. No full shell sandbox, kernel/FUSE interception or protection against arbitrary programs is claimed.

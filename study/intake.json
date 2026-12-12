@@ -1,0 +1,14 @@
+{
+  "paper": "https://arxiv.org/abs/2506.13028v1",
+  "pages": 7,
+  "text_lines_read": [
+    1,
+    456
+  ],
+  "rendered_pages_reviewed": [
+    5
+  ],
+  "pdf_sha256": "e5dfd10c3fda6cd5b849afefd22a534542fa11369c229eac9b4914c54ff25b02",
+  "prototype": "Original instrumented component inspired by NaSh, not author code or a complete shell sandbox",
+  "artifact_search": "No implementation found in scoped author/repository search; not exhaustive"
+}
