@@ -52,8 +52,12 @@ let index,
   frame = 2,
   timer = null,
   request = 0,
-  undo = "",
+  undo = null,
   cache = new Map();
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+reducedMotion.addEventListener("change", (event) => {
+  if (event.matches) stop();
+});
 const storage = {
   get() {
     try {
@@ -139,6 +143,7 @@ function pressed(id, values, value) {
   );
 }
 function overview() {
+  $("overview").replaceChildren();
   for (const p of policies) {
     const r = index.summary.primary_tracked[p],
       row = document.createElement("div");
@@ -247,6 +252,9 @@ function render() {
     h.append(gen);
     const content = document.createElement("div");
     content.className = "file-content";
+    content.tabIndex = 0;
+    content.setAttribute("role", "region");
+    content.setAttribute("aria-label", `${name} captured file contents`);
     content.textContent = file.content;
     const p = document.createElement("p");
     p.textContent = `${file.identity} · ${file.bytes} bytes · SHA ${file.sha256.slice(0, 12)}`;
@@ -388,7 +396,7 @@ $("play").onclick = () => {
     stop();
     return;
   }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (reducedMotion.matches) {
     $("load-status").textContent =
       "Reduced motion: use the four frame buttons for static review.";
     return;
@@ -460,21 +468,25 @@ function save() {
 $("save-note").onclick = save;
 $("clear-note").onclick = () => {
   undo = $("note").value;
+  $("undo-note").disabled = false;
   $("note").value = "";
   save();
 };
 $("undo-note").onclick = () => {
-  const old = $("note").value;
+  if (undo === null) return;
   $("note").value = undo;
-  undo = old;
+  undo = null;
+  $("undo-note").disabled = true;
   save();
 };
 $("edit-note").onclick = () => {
+  stop();
   $("editor-note").value = $("note").value;
   $("ui-editor-modal").showModal();
 };
 $("apply-note").onclick = () => {
   undo = $("note").value;
+  $("undo-note").disabled = false;
   $("note").value = $("editor-note").value;
   save();
 };
@@ -519,10 +531,10 @@ $("text-size").onclick = () => {
     "--font-scale",
     large ? "1.2" : "1",
   );
-  $("text-size").textContent = large ? "A−" : "A+";
+  $("text-size").textContent = large ? "Reset text" : "Larger text";
   $("text-size").setAttribute(
     "aria-label",
-    large ? "Restore text size" : "Increase text size",
+    large ? "Reset text" : "Larger text",
   );
 };
 try {

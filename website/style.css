@@ -1,10 +1,12 @@
 @font-face {
   font-family: Newsreader;
+  font-display: optional;
   src: url("fonts/newsreader/newsreader-normal-200-800-latin.woff2");
   font-weight: 200 800;
 }
 @font-face {
   font-family: Chivo;
+  font-display: optional;
   src: url("fonts/chivo/chivo-normal-100-900-latin.woff2");
   font-weight: 100 900;
 }
@@ -123,6 +125,7 @@ legend {
 }
 header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
@@ -144,6 +147,7 @@ header {
 }
 nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 24px;
   align-items: center;
 }
@@ -209,7 +213,7 @@ nav {
   gap: 35px;
   margin: 24px 0;
 }
-aside {
+.case-controls {
   padding-right: 24px;
   border-right: 1px solid var(--line);
 }
@@ -227,6 +231,8 @@ legend {
   gap: 7px;
 }
 #families button {
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-align: left;
   background: transparent;
 }
@@ -261,7 +267,7 @@ legend {
 }
 .stages {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 7px;
   margin: 24px 0 16px;
 }
@@ -442,11 +448,6 @@ dialog {
 dialog::backdrop {
   background: #152b35b0;
 }
-#ui-toolbar {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-}
 [hidden] {
   display: none !important;
 }
@@ -464,14 +465,14 @@ dialog::backdrop {
     font-size: calc(55px * var(--font-scale));
   }
   .desk {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-  aside {
+  .case-controls {
     border: 0;
     padding: 0;
   }
   #families {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .cost,
   .importer {
@@ -520,7 +521,7 @@ dialog::backdrop {
     flex-wrap: wrap;
   }
   #families {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .stages {
     grid-template-columns: 1fr 1fr;
@@ -559,7 +560,6 @@ dialog::backdrop {
   }
   button,
   nav,
-  #ui-toolbar,
   dialog,
   .skip {
     display: none !important;
@@ -608,4 +608,11 @@ dialog::backdrop {
 .stages button[aria-pressed="true"] {
   background: var(--accent);
   color: var(--selected);
+}
+
+.opening > *, .cost > *, .importer > *, .desk > * {
+  min-width: 0;
+}
+h1, h2, h3, .brand, .overview-row, .file p, .cost-number {
+  overflow-wrap: anywhere;
 }

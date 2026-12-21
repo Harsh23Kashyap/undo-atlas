@@ -26,6 +26,7 @@ jobs:
           node-version: '22'
       - name: Validate native fixtures, first results and public projection
         run: |
+          python presentation/check_static_overview.py
           python study/check_seals.py
           python study/controls.py
           python study/check_results.py
