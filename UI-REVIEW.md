@@ -37,3 +37,5 @@ Controlled index loading now keeps summary/opening/boundary geometry constant at
 No new scientific experiment or policy improvement is claimed. Refusal remains different from recovery; unobserved effects remain outside the prototype. No arbitrary-program interception, concurrent/crash protection, spoken reader, native OS preference, native browser zoom or exhaustive cross-browser claim. Hosted bytes and dated performance reports are maintained separately.
 
 The introduced code and copy contain no filler comments or unnecessary prose to remove. Literal research evidence and attribution remain intact.
+
+A follow-up failure-state check found a previous-history cost left visible while a new history was pending or unavailable. The panel now waits for verified evidence; the current-record preset and export start disabled and are enabled only when a verified record is available. Cost formulas and saved records are unchanged.

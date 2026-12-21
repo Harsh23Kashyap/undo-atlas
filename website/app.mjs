@@ -174,6 +174,10 @@ async function load() {
   $("retry").hidden = true;
   $("load-status").textContent = "Loading saved native record…";
   $("export").disabled = true;
+  $("sample").disabled = true;
+  $("cost-value").textContent = "Waiting for a verified history…";
+  $("cost-description").textContent = "";
+  $("cost-error").textContent = "";
   pressed("families", Object.keys(labels), family);
   pressed("sizes", [8, 64, 256, 1024], size);
   try {
@@ -197,6 +201,7 @@ async function load() {
     bundle = data;
     $("case-view").hidden = false;
     $("load-status").textContent = "Saved native record verified";
+    $("sample").disabled = false;
     $("export").disabled = false;
     render();
   } catch (e) {

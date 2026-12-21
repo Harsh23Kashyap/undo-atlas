@@ -10,7 +10,7 @@
     <title>Undo Atlas — what happened after the edit?</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css?v=2" />
-    <script type="module" src="app.mjs?v=2"></script>
+    <script type="module" src="app.mjs?v=3"></script>
   </head>
   <body>
     <a class="skip" href="#workspace">Skip to undo review</a>
@@ -266,7 +266,7 @@
               maxlength="1000000"
             ></textarea>
             <div class="actions">
-              <button id="sample">Load this record</button
+              <button id="sample" disabled>Load this record</button
               ><button id="inspect-record">Check record</button
               ><button id="clear-import">Clear record</button>
             </div>
@@ -283,7 +283,7 @@
             ><button id="clear-note">Clear</button
             ><button id="undo-note" disabled>Undo note change</button
             ><button id="edit-note">Open note editor</button
-            ><button class="primary" id="export">Export review JSON</button>
+            ><button class="primary" id="export" disabled>Export review JSON</button>
           </div>
           <p id="note-status" role="status"></p>
           <p class="quiet">

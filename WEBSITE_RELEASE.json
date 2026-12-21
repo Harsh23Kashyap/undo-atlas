@@ -1,5 +1,5 @@
 {
-  "app.mjs": "148b4a372bccf3c23505299131f8ef04e4d20bbbef664ef36947da9476aaeb86",
+  "app.mjs": "585193cc5bf35832e005374db2a5f96aa2deedc75621f747f8a972a4b11a0cb7",
   "data/aba-1024-0.json": "321427010276ae67a8a3085b2e59dc421ae5a17e63ed4f82683b06295f8624ca",
   "data/aba-1024-1.json": "579ee18ae511691cf1e731510f9ed7aa670a3c84db9e8569d9fc79567db188ae",
   "data/aba-1024-2.json": "928663c2e652094d2bafa08295abfde94d5cfbbb790043ff8be778499f074a5e",
@@ -137,6 +137,6 @@
   "fonts/newsreader/OFL.txt": "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8",
   "fonts/newsreader/SOURCE.txt": "ac6e329920f5b97f3f37471efacc5e1d8ee56b77ee478a027d4f342bdd28b140",
   "fonts/newsreader/newsreader-normal-200-800-latin.woff2": "01817351be3edfc1714fe6d60ddea6a22a169a5ebd033b50c7f9495e5d9c386a",
-  "index.html": "a65f1d4d876f57b54ef910c6f2278d6d9b01c7fc8300e1d8ab3942c79872b66b",
+  "index.html": "816e2400a7f7a5f2d857df985f2029d31b58d025a74f28cc46c3e1d12d5c73cd",
   "style.css": "8e2ea9c80acd39d7b2b1f0803db0330c3e20695f8c8e1a5ef5f9ffd5a5bf009d"
 }
