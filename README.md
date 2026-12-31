@@ -1,5 +1,7 @@
 # Undo Atlas
 
+[Study website](https://harsh23kashyap.github.io/undo-atlas/)
+
 An original tracked-operation filesystem prototype inspired by NaSh's discussion of selective undo conflicts. It pairs a native Python journal with an interactive snapshot reviewer.
 
 The fixed suite runs 128 authored histories under four policies (512 actual temporary-filesystem executions). On 112 tracked histories per policy, adding read dependencies prevents 16 unsafe restores allowed by identity/version checking but also refuses 16 safe read-and-ignore cases. All policies miss the separate 16 untracked-ABA writer probes. Blocking is not recovery; no arbitrary-program sandbox or security guarantee is claimed.
