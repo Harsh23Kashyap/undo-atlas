@@ -165,13 +165,16 @@ function overview() {
     $("overview").append(row);
   }
 }
-async function load() {
+async function load(retrying = false) {
+  const retry = $("retry");
+  if (retrying && retry.getAttribute("aria-disabled") === "true") return;
+  if (retrying) retry.setAttribute("aria-disabled", "true");
   stop();
   bundle = null;
   frame = 2;
   const ticket = ++request;
   $("case-view").hidden = true;
-  $("retry").hidden = true;
+  if (!retrying) retry.hidden = true;
   $("load-status").textContent = "Loading saved native record…";
   $("export").disabled = true;
   $("sample").disabled = true;
@@ -204,12 +207,16 @@ async function load() {
     $("sample").disabled = false;
     $("export").disabled = false;
     render();
+    if (document.activeElement === retry) $("seed").focus({ preventScroll: true });
+    retry.hidden = true;
   } catch (e) {
     if (ticket !== request) return;
     $("load-status").textContent =
       "Could not load this record. Check the connection and retry. " +
       e.message;
     $("retry").hidden = false;
+  } finally {
+    if (retrying) retry.removeAttribute("aria-disabled");
   }
 }
 function selected() {
@@ -385,7 +392,7 @@ $("seed").onchange = () => {
   seed = Number($("seed").value);
   load();
 };
-$("retry").onclick = load;
+$("retry").onclick = () => load(true);
 $("next").onclick = () => {
   stop();
   frame = (frame + 1) % 4;
